@@ -10,6 +10,7 @@ Weather, flood and wildfire risk monitoring for your own area, with 2D maps and 
 - Satellite heat spot detections from the last 48 hours (INPE), inside and around the area
 - 3-day rain and wind forecast at the area's center, with a configurable rain alert
 - 2D map and 3D terrain view
+- Browser notifications for new heat spots near the area and for forecast heavy rain, checked every 10 minutes while the tab is open
 
 ## Run
 
@@ -24,7 +25,7 @@ npm run build   # type check and production build
 
 ## Roadmap
 
-- Notifications for new detections and heavy rain
+- Notifications with the app closed (needs a server)
 - Watershed delineation and water flow paths
 - Fire spread simulation on 3D terrain
 - Historical reports

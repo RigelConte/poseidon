@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dailyFiles, parseCsv } from "../src/fires";
+import { checkAlerts } from "../src/alerts";
+import { dailyFiles, parseCsv, type Fire } from "../src/fires";
 import { center, distanceToPolygonKm, isInside, type LngLat } from "../src/geo";
 import { compass } from "../src/weather";
 
@@ -46,5 +47,41 @@ describe("weather", () => {
     expect(compass(0)).toBe("N");
     expect(compass(90)).toBe("L");
     expect(compass(350)).toBe("N");
+  });
+});
+
+describe("alerts", () => {
+  const now = new Date("2026-12-28T12:00:00Z");
+  const fire = (minute: number): Fire => ({
+    position: [-58, -12],
+    time: new Date(now.getTime() - minute * 60_000),
+    satellite: "GOES-19",
+    city: "SAPEZAL",
+    state: "MATO GROSSO",
+  });
+  const day = (date: string, rainMm: number) => ({ date, rainMm, windKmh: 10, windFromDegrees: 0 });
+  const input = { scope: "a", fires: [fire(60)], days: null, thresholdMm: 50, now };
+
+  it("announces only detections that appear after the first load", () => {
+    const first = checkAlerts(null, input);
+    expect(first.newFires).toHaveLength(0);
+    const second = checkAlerts(first.state, { ...input, fires: [fire(60), fire(10)] });
+    expect(second.newFires).toEqual([fire(10)]);
+  });
+  it("does not repeat detections after a failed or partial load", () => {
+    const first = checkAlerts(null, input);
+    const failed = checkAlerts(first.state, { ...input, fires: null });
+    const empty = checkAlerts(failed.state, { ...input, fires: [] });
+    expect(checkAlerts(empty.state, input).newFires).toHaveLength(0);
+  });
+  it("starts over when the area or radius changes", () => {
+    const first = checkAlerts(null, input);
+    expect(checkAlerts(first.state, { ...input, scope: "b", fires: [fire(5)] }).newFires).toHaveLength(0);
+  });
+  it("announces heavy rain once per date", () => {
+    const days = [day("2026-12-28", 10), day("2026-12-29", 80)];
+    const first = checkAlerts(null, { ...input, days });
+    expect(first.rain.map((d) => d.date)).toEqual(["2026-12-29"]);
+    expect(checkAlerts(first.state, { ...input, days }).rain).toHaveLength(0);
   });
 });
