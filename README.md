@@ -46,3 +46,7 @@ Simulations are estimates and need to be compared with real events before anyone
 - Terrain: AWS Terrain Tiles.
 
 Poseidon is a decision-support prototype. It does not replace official warnings from civil defense or meteorological agencies.
+
+## License
+
+[MIT](LICENSE). The license covers the code only; data and map tiles keep their own terms.
