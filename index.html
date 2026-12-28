@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poseidon</title>
+  </head>
+  <body>
+    <aside>
+      <h1>Poseidon</h1>
+      <p class="sub">Chuva e focos de calor na sua área</p>
+
+      <section>
+        <h2>Área monitorada</h2>
+        <div class="row">
+          <button id="draw">Desenhar</button>
+          <button id="finish" disabled>Concluir</button>
+          <button id="clear">Limpar</button>
+        </div>
+        <p id="area-info" class="muted">Clique em Desenhar e marque os vértices no mapa.</p>
+      </section>
+
+      <section>
+        <h2>Focos de calor (48 h)</h2>
+        <label>Raio ao redor da área: <output id="radius-value">20</output> km
+          <input id="radius" type="range" min="0" max="100" step="5" value="20" />
+        </label>
+        <p id="fires-info">Carregando dados do INPE…</p>
+      </section>
+
+      <section>
+        <h2>Previsão no centro da área</h2>
+        <label>Alerta de chuva a partir de
+          <input id="threshold" type="number" min="1" value="50" /> mm/dia
+        </label>
+        <div id="weather" class="muted">Desenhe uma área.</div>
+      </section>
+
+      <button id="toggle-3d">Ver em 3D</button>
+
+      <p class="disclaimer">
+        Protótipo de apoio. Não substitui os alertas oficiais da Defesa Civil,
+        do Cemaden ou do INMET.<br />
+        Focos: INPE/BDQueimadas. Previsão: Open-Meteo.
+      </p>
+    </aside>
+    <main id="map"></main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
