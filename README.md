@@ -1,8 +1,10 @@
 # Poseidon
 
-Weather, flood and wildfire risk monitoring for your own area, with 2D maps and 3D terrain.
+Poseidon is a web app for monitoring weather, flood and wildfire risk in your own area, aimed at small municipalities, farmers, cooperatives and environmental consultancies with limited budgets.
 
-**Status:** early prototype (v0.1).
+You draw a property or region on the map and follow what affects it: satellite heat spots and forecast rain and wind, on a 2D map or 3D terrain.
+
+**Status:** early prototype (v0.1). Built with TypeScript, MapLibre GL, Vite, Vitest and open geospatial data.
 
 ## What works
 
@@ -25,11 +27,16 @@ npm run build   # type check and production build
 
 ## Roadmap
 
-- Notifications with the app closed (needs a server)
-- Watershed delineation and water flow paths
-- Fire spread simulation on 3D terrain
-- Historical reports
-- Accounts and multiple areas
+Planned for 2027. Dates are targets, and new data sources still need to be checked for access and terms of use.
+
+| Quarter | Focus | Features |
+|---|---|---|
+| Q1 | Foundation and monitoring | CI, multiple areas, heat spot history, accumulated rainfall, official alerts |
+| Q2 | Water | Watershed delineation, water flow paths, river levels, flood-prone areas |
+| Q3 | Fire | Fire risk index, spread simulation using wind, terrain and vegetation |
+| Q4 | Platform | Server, accounts, notifications with the app closed, PDF reports, mobile use |
+
+Simulations are estimates and need to be compared with real events before anyone relies on them.
 
 ## Data sources and limitations
 
